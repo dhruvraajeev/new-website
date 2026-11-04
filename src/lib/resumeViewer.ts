@@ -108,9 +108,6 @@ export function initResumeViewer() {
     // Let cmd/ctrl/shift/middle clicks do their normal new-tab thing.
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    // Phones don't render a multi-page PDF inside an iframe; their own
-    // viewer in a new tab does it properly.
-    if (matchMedia("(pointer: coarse)").matches) window.open(PDF, "_blank", "noreferrer");
-    else open();
+    open();
   });
 }
