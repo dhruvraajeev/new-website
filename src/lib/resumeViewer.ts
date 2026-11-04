@@ -56,11 +56,22 @@ dialog.resume .bar a:hover,
 dialog.resume .bar button:hover {
   color: rgb(var(--soft));
 }
-dialog.resume iframe {
+dialog.resume iframe,
+dialog.resume .pages {
   flex: 1;
   width: 100%;
   border: 0;
   background: rgb(var(--edge));
+}
+dialog.resume .pages {
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+dialog.resume .pages canvas {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  background: #fff;
 }
 @keyframes resume-in {
   from { opacity: 0; transform: translateY(8px) scale(0.99); }
@@ -94,11 +105,40 @@ function build() {
   document.body.append(dialog);
 }
 
+// Phones can't show a PDF inside a page (Android shows nothing, iOS only page
+// one), so there we draw every page to a canvas with pdf.js, loaded on demand.
+const drawPages = () => matchMedia("(pointer: coarse)").matches || !navigator.pdfViewerEnabled;
+
+async function renderPages(box: HTMLElement) {
+  const pdfjs = await import("pdfjs-dist");
+  pdfjs.GlobalWorkerOptions.workerSrc = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url")).default;
+  const doc = await pdfjs.getDocument({ url: PDF }).promise;
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i);
+    const viewport = page.getViewport({ scale: (box.clientWidth / page.getViewport({ scale: 1 }).width) * devicePixelRatio });
+    const canvas = document.createElement("canvas");
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+    box.append(canvas);
+    await page.render({ canvas, viewport }).promise;
+  }
+}
+
 function open() {
   if (!dialog) build();
-  const frame = dialog!.querySelector("iframe")!;
-  if (!frame.src) frame.src = PDF; // load once, on first open
+  const frame = dialog!.querySelector("iframe");
   dialog!.showModal();
+  if (!frame) return; // already loaded
+  if (!drawPages()) {
+    if (!frame.src) frame.src = PDF; // load once, on first open
+    return;
+  }
+  const box = document.createElement("div");
+  box.className = "pages";
+  frame.replaceWith(box);
+  renderPages(box).catch(() => {
+    box.innerHTML = `<p style="padding:1rem">couldn't load the résumé here, use new tab ↗ above.</p>`;
+  });
 }
 
 export function initResumeViewer() {
