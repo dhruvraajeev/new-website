@@ -4,6 +4,7 @@
 // homepage applies everywhere.
 import { mountFerrofluid } from "./lib/ferrofluidMount";
 import { getTheme, setTheme, ferrofluidPropsForTheme } from "./lib/theme";
+import { initResumeViewer } from "./lib/resumeViewer";
 
 function init() {
   const container = document.getElementById("ferrofluid-canvas");
@@ -31,3 +32,4 @@ function init() {
 }
 
 init();
+initResumeViewer();

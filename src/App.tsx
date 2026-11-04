@@ -85,7 +85,7 @@ export default function App() {
             <a href={identity.links.linkedin} target="_blank" rel="noreferrer" className="link">
               linkedin
             </a>
-            <a href={identity.resumeHref} download className="link">
+            <a href={identity.resumeHref} className="link">
               resume
             </a>
           </div>
@@ -178,8 +178,8 @@ export default function App() {
             >
               linkedin
             </a>
-            <a href={identity.resumeHref} download className="link">
-              resume ↓
+            <a href={identity.resumeHref} className="link">
+              resume
             </a>
           </div>
         </section>
