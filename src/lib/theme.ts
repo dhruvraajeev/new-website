@@ -16,8 +16,8 @@ export function setTheme(theme: Theme) {
 
 export function ferrofluidPropsForTheme(theme: Theme) {
   return theme === "dark"
-    ? { colors: ["#0ea5e9", "#818cf8", "#2dd4ee"], glow: 1.1, opacity: 0.2 }
-    : { colors: ["#7aa7c7", "#a5a8e0", "#8fd3e0"], glow: 0.7, opacity: 0.35 };
+    ? { colors: ["#0ea5e9", "#818cf8", "#2dd4ee"], glow: 1.1, opacity: 0.17 }
+    : { colors: ["#7aa7c7", "#a5a8e0", "#8fd3e0"], glow: 0.7, opacity: 0.3 };
 }
 
 export function vignetteForTheme(theme: Theme) {
