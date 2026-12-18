@@ -51,7 +51,8 @@ export const experience: Role[] = [
     window: "jan 2027 – aug 2027",
     location: "austin, tx",
     bullets: [
-      "pre- and post-silicon debug and validation with the iqsa team.",
+      "pre- and post-silicon system validation and debug with the iqsa team.",
+      "python test automation, failure triage, and root-cause debug across silicon, firmware, and drivers.",
     ],
   },
   {
