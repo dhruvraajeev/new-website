@@ -73,6 +73,7 @@ export default function App() {
           </h1>
           <div className="mt-8 space-y-3 max-w-prose text-muted">
             <p>{identity.tagline}</p>
+            <p className="text-soft">{identity.incoming}</p>
             <p>{identity.school}</p>
           </div>
           <div className="mt-6 flex flex-wrap gap-5">

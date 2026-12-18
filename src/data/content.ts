@@ -4,20 +4,21 @@ export const identity = {
   name: "dhruv raajeev",
   greeting: "dhruv raajeev",
   // Serif headline, one line per array entry.
-  headline: ["agentic ai &", "inference infrastructure."],
+  headline: ["inference infrastructure &", "systems validation."],
   tagline:
-    "building inference infrastructure, agentic ai, and real-time systems, shipped as full-stack products.",
+    "building inference infrastructure and full-stack products, and validating the systems underneath them.",
+  incoming: "incoming system design engineer co-op @ amd — austin, tx, jan – aug 2027.",
   school:
     "computer science @ texas a&m university — expected graduation may 2028.",
   location: "college station, tx",
   availability:
-    "open to opportunities in inference infrastructure, agentic ai, and real-time systems.",
+    "joining amd as a system design engineer co-op, jan – aug 2027. open to future roles in inference infrastructure, full-stack engineering, and systems validation.",
   email: "dhruv.raajeev@outlook.com",
   resumeHref: "/resume.pdf",
   links: {
     github: "https://github.com/dhruvraajeev",
     linkedin: "https://www.linkedin.com/in/dhruv-r-0a244a2b2/",
-    site: "https://dhruvkraajeev.vercel.app/",
+    site: "https://dhruvraajeev.dhruvr.workers.dev/",
   },
 };
 
@@ -45,6 +46,15 @@ export interface Role {
 
 export const experience: Role[] = [
   {
+    org: "amd",
+    title: "system design engineer co-op (incoming)",
+    window: "jan 2027 – aug 2027",
+    location: "austin, tx",
+    bullets: [
+      "pre- and post-silicon debug and validation with the iqsa team.",
+    ],
+  },
+  {
     org: "maroon fund",
     title: "quantitative developer",
     window: "jan 2026 – present",
@@ -57,7 +67,7 @@ export const experience: Role[] = [
   {
     org: "arytic",
     title: "software development intern (remote)",
-    window: "july 2025 – november 2025",
+    window: "jul 2025 – nov 2025",
     location: "austin, tx",
     bullets: [
       "built a python resume parser & a semantic-search pipeline in pinecone.",
@@ -97,6 +107,17 @@ export const projects: Project[] = [
     ],
   },
   {
+    name: "pkgmirage — package safety checker",
+    window: "oct 2026 – present",
+    tags: ["typescript", "cloudflare workers", "mcp", "vitest"],
+    live: "https://pkgmirage.dhruvr.workers.dev",
+    source: "https://github.com/dhruvraajeev/pkgmirage",
+    bullets: [
+      "checks that a package an ai assistant wants to install is real and not malware before it gets installed.",
+      "made-up package names it sees are watched nightly in case an attacker registers them.",
+    ],
+  },
+  {
     name: "pxpipe — oss contributions",
     window: "july 2026 – aug 2026",
     tags: ["typescript", "cloudflare workers", "vitest"],
@@ -115,17 +136,6 @@ export const projects: Project[] = [
     bullets: [
       "capped how much of a file an ai agent reads at once so big files don't blow up cost.",
       "added tests for the edge cases; merged upstream.",
-    ],
-  },
-  {
-    name: "pkgmirage — package safety checker",
-    window: "oct 2026 – present",
-    tags: ["typescript", "cloudflare workers", "mcp", "vitest"],
-    live: "https://pkgmirage.dhruvr.workers.dev",
-    source: "https://github.com/dhruvraajeev/pkgmirage",
-    bullets: [
-      "checks that a package an ai assistant wants to install is real and not malware before it gets installed.",
-      "made-up package names it sees are watched nightly in case an attacker registers them.",
     ],
   },
   {

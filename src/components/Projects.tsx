@@ -13,7 +13,7 @@ export default function Projects() {
         {projects.map((p) => (
           <li key={p.name}>
             <details className="group">
-              <summary className="flex cursor-pointer list-none items-baseline justify-between gap-x-4 py-3 transition-colors hover:text-white [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-baseline justify-between gap-x-4 py-3 transition-colors hover:text-soft [&::-webkit-details-marker]:hidden">
                 <span className="flex items-baseline gap-x-4">
                   <span className="font-serif text-lg tracking-[-0.01em] text-soft">
                     {p.name}
